@@ -1,0 +1,70 @@
+{
+  "name": "remote-claude-agent",
+  "version": "1.0.0",
+  "description": "Remote Claude Code Control System - Agent",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "start:cli": "node src/index.js",
+    "dev": "electron . --dev",
+    "rebuild": "electron-rebuild -f -w sharp",
+    "build": "npm run rebuild && electron-builder --win",
+    "build:portable": "npm run rebuild && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.remote-claude.agent",
+    "productName": "Remote Claude Agent",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": false,
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.74",
+    "chalk": "^5.3.0",
+    "fs-extra": "^11.2.0",
+    "mime-types": "^2.1.35",
+    "ora": "^8.0.1",
+    "sharp": "^0.33.5",
+    "socket.io-client": "^4.6.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.8.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

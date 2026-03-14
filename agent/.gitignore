@@ -1,0 +1,8 @@
+node_modules/
+src/config/config.json
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+.env
+logs/
+*.log

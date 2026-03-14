@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Claude Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="status-dot" id="connectionStatus"></div>
+        <h1>Remote Claude</h1>
+      </div>
+
+      <div class="device-code">
+        <div class="device-code-label">Device Code</div>
+        <div class="device-code-value" id="deviceCode">Loading...</div>
+      </div>
+
+      <div class="config-section">
+        <h3>Configuration</h3>
+        <div class="config-item">
+          <label for="deviceName">Device Name</label>
+          <input type="text" id="deviceName" placeholder="My Dev Machine">
+        </div>
+        <div class="config-item">
+          <label for="apiKey">API Key (sk-xxx 或 Z.ai key)</label>
+          <input type="password" id="apiKey" placeholder="sk-ant-api03... 或 zai key">
+        </div>
+        <div class="config-item">
+          <label for="rootPath">Root Workspace Path</label>
+          <div class="path-input-group">
+            <input type="text" id="rootPath" placeholder="E:\" readonly>
+            <button class="btn btn-small btn-secondary" id="selectPath">Browse</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="saveConfig">Save Configuration</button>
+        <div class="button-row">
+          <button class="btn btn-success" id="startBtn" style="margin-top: 10px;">Start</button>
+          <button class="btn btn-danger" id="stopBtn" style="margin-top: 10px;">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="log-header">
+        <h2>Console Output</h2>
+        <button class="btn btn-small" id="clearLogs">Clear</button>
+      </div>
+      <div class="log-container" id="logContainer">
+        <div class="log-entry">Waiting for agent to start...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
